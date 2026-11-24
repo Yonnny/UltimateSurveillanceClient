@@ -22,5 +22,10 @@ namespace UltimateSurveillanceClient
         {
             InitializeComponent();
         }
+
+        private void SignInButton_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
     }
 }

@@ -19,3 +19,25 @@ D:\pro yect\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveil
 D:\pro yect\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.genruntimeconfig.cache
 D:\pro yect\UltimateSurveillanceClient\obj\Debug\net10.0-windows\ref\UltimateSurveillanceClient.dll
 D:\pro yect\UltimateSurveillanceClient\obj\Debug\net10.0-windows\Ultimate.AEC6A583.Up2Date
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\MainWindow.g.cs
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\App.g.cs
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient_MarkupCompile.cache
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient_MarkupCompile.lref
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.dll
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\refint\UltimateSurveillanceClient.dll
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.pdb
+C:\Users\User\source\repos\UltimateSurveillanceClient\bin\Debug\net10.0-windows\UltimateSurveillanceClient.exe
+C:\Users\User\source\repos\UltimateSurveillanceClient\bin\Debug\net10.0-windows\UltimateSurveillanceClient.deps.json
+C:\Users\User\source\repos\UltimateSurveillanceClient\bin\Debug\net10.0-windows\UltimateSurveillanceClient.runtimeconfig.json
+C:\Users\User\source\repos\UltimateSurveillanceClient\bin\Debug\net10.0-windows\UltimateSurveillanceClient.dll
+C:\Users\User\source\repos\UltimateSurveillanceClient\bin\Debug\net10.0-windows\UltimateSurveillanceClient.pdb
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\MainWindow.baml
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.g.resources
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.AssemblyInfoInputs.cache
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.AssemblyInfo.cs
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.csproj.CoreCompileInputs.cache
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.sourcelink.json
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\UltimateSurveillanceClient.genruntimeconfig.cache
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\ref\UltimateSurveillanceClient.dll
+C:\Users\User\source\repos\UltimateSurveillanceClient\obj\Debug\net10.0-windows\Ultimate.AEC6A583.Up2Date
