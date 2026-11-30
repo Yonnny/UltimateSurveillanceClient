@@ -21,11 +21,8 @@ namespace UltimateSurveillanceClient
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new LogInPage());
         }
 
-        private void SignInButton_Click(object sender, RoutedEventArgs e)
-        {
-            // test
-        }
     }
 }
