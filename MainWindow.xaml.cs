@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using ApiInterface;
 
 namespace UltimateSurveillanceClient
 {
@@ -16,9 +17,13 @@ namespace UltimateSurveillanceClient
     /// </summary>
     public partial class MainWindow : Window
     {
+        // חומרי לימוד:
+        // https://docs.google.com/document/d/1_RHVPilPpuEVX1dQtfMvDBN09RmgxZxgAZ62X05SS-o/edit?tab=t.0
         public MainWindow()
         {
             InitializeComponent();
+            MainFrame.Navigate(new LogInPage());
         }
+
     }
 }

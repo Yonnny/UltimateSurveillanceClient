@@ -8,4 +8,13 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Reference Include="ApiInterface">
+      <HintPath>..\..\source\repos\UltimateSurveillance\ApiInterface\bin\Debug\net10.0\ApiInterface.dll</HintPath>
+    </Reference>
+    <Reference Include="Model">
+      <HintPath>..\..\source\repos\UltimateSurveillance\ApiInterface\bin\Debug\net10.0\Model.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 </Project>
