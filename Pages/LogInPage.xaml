@@ -5,88 +5,336 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:UltimateSurveillanceClient"
       mc:Ignorable="d" 
-      d:DesignHeight="650" d:DesignWidth="800"
+      d:DesignHeight="680" d:DesignWidth="980"
       Title="LogInPage"
-      >
+      FontFamily="Segoe UI">
 
+    <Page.Resources>
+        <!-- Unified Backdrop -->
+        <LinearGradientBrush x:Key="UnifiedBackdropBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#050911" Offset="0.0"/>
+            <GradientStop Color="#091120" Offset="0.52"/>
+            <GradientStop Color="#0D1629" Offset="0.60"/>
+            <GradientStop Color="#0F172A" Offset="1.0"/>
+        </LinearGradientBrush>
 
-    <Grid Margin="20">
-        <!--<StackPanel >
-        <TextBlock Text="Login"/>
-        <Label Content="Username"/>
-        <TextBox/>
-        <Label Content="Password"/>
-        <PasswordBox/>
-        <Button Content="Sign In" Click="SignInButton_Click"/>
-    </StackPanel>-->
-        <!-- Login Card -->
-        <Border Background="White"
-            CornerRadius="16"
-            Padding="35"
-            MaxWidth="420"
-            HorizontalAlignment="Stretch"
-            VerticalAlignment="Center">
+        <!-- Vertical Seam Divider -->
+        <LinearGradientBrush x:Key="SeamDividerBrush" StartPoint="0,0" EndPoint="0,1">
+            <GradientStop Color="#003B82F6" Offset="0.0"/>
+            <GradientStop Color="#553B82F6" Offset="0.5"/>
+            <GradientStop Color="#003B82F6" Offset="1.0"/>
+        </LinearGradientBrush>
 
-            <Border.Effect>
-                <DropShadowEffect
-                BlurRadius="25"
-                ShadowDepth="4"
-                Opacity="0.12"
-                Color="#000000"/>
-            </Border.Effect>
+        <!-- Soft Fade Mask for the Constellation Canvas -->
+        <LinearGradientBrush x:Key="CanvasFadeMask" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#FF000000" Offset="0.0"/>
+            <GradientStop Color="#FF000000" Offset="0.60"/>
+            <GradientStop Color="#33000000" Offset="0.78"/>
+            <GradientStop Color="#00000000" Offset="0.94"/>
+        </LinearGradientBrush>
 
-            <StackPanel>
+        <!-- Primary Action Button -->
+        <LinearGradientBrush x:Key="PrimaryButtonBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#1D4ED8" Offset="0.0"/>
+            <GradientStop Color="#2563EB" Offset="1.0"/>
+        </LinearGradientBrush>
 
-                <!-- Title -->
-                <TextBlock Text="Welcome Back"
-                       FontSize="30"
-                       FontWeight="Bold"
-                       Foreground="#202B45"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,8"/>
+        <LinearGradientBrush x:Key="PrimaryButtonHoverBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#2563EB" Offset="0.0"/>
+            <GradientStop Color="#3B82F6" Offset="1.0"/>
+        </LinearGradientBrush>
 
-                <!-- Username -->
-                <TextBlock Text="Identity Number"
-                       FontWeight="SemiBold"
-                       Foreground="#344054"
-                       Margin="0,0,0,7"/>
+        <!-- Top Accent Line inside the Card -->
+        <LinearGradientBrush x:Key="CardAccentBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#003B82F6" Offset="0.0"/>
+            <GradientStop Color="#60A5FA" Offset="0.5"/>
+            <GradientStop Color="#003B82F6" Offset="1.0"/>
+        </LinearGradientBrush>
 
-                <TextBox x:Name="IdentityNumberTextBox"
-                     Height="42"
-                     Padding="10,5"
-                     FontSize="14"
-                     VerticalContentAlignment="Center"
-                     BorderBrush="#D9DFEA"
-                     Margin="0,0,0,20"/>
+        <!-- TextBox Style -->
+        <Style x:Key="CommandInputTextBox" TargetType="TextBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="CaretBrush" Value="#60A5FA"/>
+            <Setter Property="Background" Value="#0C1526"/>
+            <Setter Property="BorderBrush" Value="#233452"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B4F73"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B82F6"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#101D34"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-                <!-- Password -->
-                <TextBlock Text="Password"
-                       FontWeight="SemiBold"
-                       Foreground="#344054"
-                       Margin="0,0,0,7"/>
+        <!-- PasswordBox Style -->
+        <Style x:Key="CommandInputPasswordBox" TargetType="PasswordBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#F8FAFC"/>
+            <Setter Property="CaretBrush" Value="#60A5FA"/>
+            <Setter Property="Background" Value="#0C1526"/>
+            <Setter Property="BorderBrush" Value="#233452"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="10"
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost"
+                                          Margin="{TemplateBinding Padding}"
+                                          VerticalAlignment="Center"
+                                          Focusable="False"
+                                          HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B4F73"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#3B82F6"/>
+                                <Setter TargetName="Bd" Property="Background" Value="#101D34"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
-                <PasswordBox x:Name="PasswordBox"
-                         Height="42"
-                         Padding="10,5"
-                         FontSize="14"
-                         VerticalContentAlignment="Center"
-                         BorderBrush="#D9DFEA"
-                         Margin="0,0,0,25"/>
+        <!-- Sign In Button Style -->
+        <Style x:Key="SignInButtonStyle" TargetType="Button">
+            <Setter Property="Height" Value="48"/>
+            <Setter Property="FontSize" Value="14.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="Background" Value="{StaticResource PrimaryButtonBrush}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="BtnBorder"
+                                Background="{TemplateBinding Background}"
+                                CornerRadius="10"
+                                SnapsToDevicePixels="True">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="22"
+                                                  ShadowDepth="4"
+                                                  Direction="270"
+                                                  Color="#2563EB"
+                                                  Opacity="0.40"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="{StaticResource PrimaryButtonHoverBrush}"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="BtnBorder" Property="Background" Value="#1E40AF"/>
+                                <Setter TargetName="BtnBorder" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <TranslateTransform Y="1"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="BtnBorder" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
 
+        <!-- Subtle Link Button Style (for Sign Up & Clear) -->
+        <Style x:Key="LinkButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="#60A5FA"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#93C5FD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
 
-                <!-- Login Button -->
-                <Button Content="Sign In"
-                    Height="45"
-                    Background="#3478F6"
-                    Foreground="White"
-                    FontSize="15"
-                    FontWeight="Bold"
-                    BorderThickness="0"
-                    Cursor="Hand"
-                    Click="SignInButton_Click"
-                    IsDefault="True"/>
-            </StackPanel>
-        </Border>
+    <Grid Background="{StaticResource UnifiedBackdropBrush}">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.15*" MinWidth="360"/>
+            <ColumnDefinition Width="2"/>
+            <ColumnDefinition Width="1*" MinWidth="420"/>
+        </Grid.ColumnDefinitions>
 
+        <!-- LEFT: Animated Constellation Layer -->
+        <Grid Grid.Column="0" ClipToBounds="True">
+            <Canvas x:Name="ParticleCanvas"
+                    Background="Transparent"
+                    OpacityMask="{StaticResource CanvasFadeMask}"/>
+        </Grid>
+
+        <!-- CENTER: Feathered Vertical Divider -->
+        <Rectangle Grid.Column="1"
+                   Width="1.5"
+                   Fill="{StaticResource SeamDividerBrush}"
+                   IsHitTestVisible="False"/>
+
+        <!-- RIGHT: Sign-In Workspace -->
+        <Grid Grid.Column="2">
+            <!-- Soft ambient glow behind the login card -->
+            <Ellipse Width="380" Height="380"
+                     HorizontalAlignment="Center"
+                     VerticalAlignment="Center"
+                     IsHitTestVisible="False">
+                <Ellipse.Fill>
+                    <RadialGradientBrush>
+                        <GradientStop Color="#1A3B82F6" Offset="0.0"/>
+                        <GradientStop Color="#003B82F6" Offset="1.0"/>
+                    </RadialGradientBrush>
+                </Ellipse.Fill>
+            </Ellipse>
+
+            <!-- Centered Login Form Card -->
+            <Border Background="#D90B1528"
+                    BorderBrush="#223554"
+                    BorderThickness="1"
+                    CornerRadius="16"
+                    MaxWidth="420"
+                    Margin="28"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center"
+                    ClipToBounds="True">
+                <Border.Effect>
+                    <DropShadowEffect BlurRadius="32"
+                                      ShadowDepth="10"
+                                      Direction="270"
+                                      Opacity="0.48"
+                                      Color="#020617"/>
+                </Border.Effect>
+
+                <StackPanel>
+                    <!-- Subtle glowing top accent bar -->
+                    <Rectangle Height="2.5" Fill="{StaticResource CardAccentBrush}"/>
+
+                    <StackPanel Margin="34,32,34,30">
+                        <TextBlock Text="Log In"
+                                   FontSize="28"
+                                   FontWeight="Bold"
+                                   Foreground="#F8FAFC"
+                                   Margin="0,0,0,6"/>
+
+                        <TextBlock Text="Enter your credentials to continue"
+                                   FontSize="13.5"
+                                   Foreground="#94A3B8"
+                                   Margin="0,0,0,26"/>
+
+                        <!-- Error Banner -->
+                        <Border x:Name="ErrorBanner"
+                                Background="#33EF4444"
+                                BorderBrush="#66F87171"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="12,9"
+                                Margin="0,0,0,18"
+                                Visibility="Collapsed">
+                            <TextBlock x:Name="ErrorMessageTextBlock"
+                                       Text="Invalid identity number or password."
+                                       FontSize="12.5"
+                                       FontWeight="Medium"
+                                       Foreground="#FCA5A5"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+
+                        <!-- Identity Number -->
+                        <TextBlock Text="Identity Number"
+                                   FontSize="12.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="#CBD5E1"
+                                   Margin="0,0,0,8"/>
+
+                        <TextBox x:Name="IdentityNumberTextBox"
+                                 Style="{StaticResource CommandInputTextBox}"
+                                 Margin="0,0,0,20"/>
+
+                        <!-- Password -->
+                        <TextBlock Text="Password"
+                                   FontSize="12.5"
+                                   FontWeight="SemiBold"
+                                   Foreground="#CBD5E1"
+                                   Margin="0,0,0,8"/>
+
+                        <PasswordBox x:Name="PasswordBox"
+                                     Style="{StaticResource CommandInputPasswordBox}"
+                                     Margin="0,0,0,16"/>
+
+                        <!-- Submit -->
+                        <Button x:Name="SignInButton"
+                                Content="Sign In"
+                                Style="{StaticResource SignInButtonStyle}"
+                                Click="SignInButton_Click"
+                                IsDefault="True"/>
+
+                        <!-- Sign Up Redirection right below Sign In -->
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,18,0,0">
+                            <TextBlock Text="Don't have an account?"
+                                       FontSize="13"
+                                       Foreground="#94A3B8"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,6,0"/>
+                            <Button Content="Sign Up"
+                                    Style="{StaticResource LinkButtonStyle}"
+                                    FontSize="13"
+                                    VerticalAlignment="Center"
+                                    Click="SignUpRedirectButton_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
     </Grid>
 </Page>

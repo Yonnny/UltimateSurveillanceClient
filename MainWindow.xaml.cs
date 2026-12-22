@@ -25,5 +25,9 @@ namespace UltimateSurveillanceClient
             MainFrame.Navigate(new LogInPage());
         }
 
+        public void NavigateTo(Page page)
+        {
+            MainFrame.Navigate(page);
+        }
     }
 }
