@@ -12,7 +12,6 @@
         WindowStartupLocation="CenterScreen">
     <Grid>
         <Frame x:Name="MainFrame"
-               NavigationUIVisibility="Hidden"
-               Source="LogInPage.xaml"/>
+               NavigationUIVisibility="Hidden"/>
     </Grid>
 </Window>

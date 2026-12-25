@@ -7,469 +7,221 @@
       mc:Ignorable="d"
       d:DesignHeight="680" d:DesignWidth="980"
       Title="SignUpPage"
-      FontFamily="Segoe UI">
+      FontFamily="Segoe UI"
+      Background="#2B1206">
 
-    <Page.Resources>
-        <!-- Unified Backdrop (brighter ember glow across left & right) -->
-        <LinearGradientBrush x:Key="UnifiedBackdropBrush" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#2B1206" Offset="0.0"/>
-            <GradientStop Color="#431B08" Offset="0.52"/>
-            <GradientStop Color="#36180A" Offset="0.60"/>
-            <GradientStop Color="#24140B" Offset="1.0"/>
-        </LinearGradientBrush>
-
-        <!-- Vertical Seam Divider -->
-        <LinearGradientBrush x:Key="SeamDividerBrush" StartPoint="0,0" EndPoint="0,1">
-            <GradientStop Color="#00FB923C" Offset="0.0"/>
-            <GradientStop Color="#99FDBA74" Offset="0.5"/>
-            <GradientStop Color="#00FB923C" Offset="1.0"/>
-        </LinearGradientBrush>
-
-        <!-- Soft Fade Mask for the Constellation Canvas -->
-        <LinearGradientBrush x:Key="CanvasFadeMask" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#FF000000" Offset="0.0"/>
-            <GradientStop Color="#FF000000" Offset="0.60"/>
-            <GradientStop Color="#33000000" Offset="0.78"/>
-            <GradientStop Color="#00000000" Offset="0.94"/>
-        </LinearGradientBrush>
-
-        <!-- Primary Action Button -->
-        <LinearGradientBrush x:Key="PrimaryButtonBrush" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#EA580C" Offset="0.0"/>
-            <GradientStop Color="#F97316" Offset="1.0"/>
-        </LinearGradientBrush>
-
-        <LinearGradientBrush x:Key="PrimaryButtonHoverBrush" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#F97316" Offset="0.0"/>
-            <GradientStop Color="#FB923C" Offset="1.0"/>
-        </LinearGradientBrush>
-
-        <!-- Top Accent Line inside the Card -->
-        <LinearGradientBrush x:Key="CardAccentBrush" StartPoint="0,0" EndPoint="1,0">
-            <GradientStop Color="#00F97316" Offset="0.0"/>
-            <GradientStop Color="#FDBA74" Offset="0.5"/>
-            <GradientStop Color="#00F97316" Offset="1.0"/>
-        </LinearGradientBrush>
-
-        <!-- TextBox Style -->
-        <Style x:Key="CommandInputTextBox" TargetType="TextBox">
-            <Setter Property="Height" Value="42"/>
-            <Setter Property="Padding" Value="13,0"/>
-            <Setter Property="FontSize" Value="13.5"/>
-            <Setter Property="Foreground" Value="#FFF7ED"/>
-            <Setter Property="CaretBrush" Value="#FB923C"/>
-            <Setter Property="Background" Value="#1B120C"/>
-            <Setter Property="BorderBrush" Value="#5C3C28"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="TextBox">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10"
-                                SnapsToDevicePixels="True">
-                            <ScrollViewer x:Name="PART_ContentHost"
-                                          Margin="{TemplateBinding Padding}"
-                                          VerticalAlignment="Center"
-                                          Focusable="False"
-                                          HorizontalScrollBarVisibility="Hidden"
-                                          VerticalScrollBarVisibility="Hidden"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#9A5B36"/>
-                            </Trigger>
-                            <Trigger Property="IsFocused" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FB923C"/>
-                                <Setter TargetName="Bd" Property="Background" Value="#24170F"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- DatePicker Style -->
-        <Style x:Key="CommandDatePicker" TargetType="DatePicker">
-            <Setter Property="Height" Value="42"/>
-            <Setter Property="FontSize" Value="13.5"/>
-            <Setter Property="Foreground" Value="#FFF7ED"/>
-            <Setter Property="Background" Value="#1B120C"/>
-            <Setter Property="BorderBrush" Value="#5C3C28"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="DatePicker">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="10"
-                                SnapsToDevicePixels="True">
-                            <Grid>
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="Auto"/>
-                                </Grid.ColumnDefinitions>
-                                <DatePickerTextBox x:Name="PART_TextBox"
-                                                   Grid.Column="0"
-                                                   Background="Transparent"
-                                                   Foreground="#FFF7ED"
-                                                   CaretBrush="#FB923C"
-                                                   BorderThickness="0"
-                                                   Padding="13,0"
-                                                   VerticalContentAlignment="Center"/>
-                                <Button x:Name="PART_Button"
-                                        Grid.Column="1"
-                                        Width="36"
-                                        Background="Transparent"
-                                        BorderThickness="0"
-                                        Foreground="#FDBA74"
-                                        Cursor="Hand"
-                                        Content="▾"/>
-                                <Popup x:Name="PART_Popup"
-                                       AllowsTransparency="True"
-                                       Placement="Bottom"
-                                       PlacementTarget="{Binding ElementName=Bd}"
-                                       StaysOpen="False">
-                                    <Border Background="#18100A"
-                                            BorderBrush="#5C3C28"
-                                            BorderThickness="1"
-                                            CornerRadius="10"
-                                            Padding="4">
-                                        <Calendar x:Name="PART_Calendar"
-                                                  Background="#18100A"
-                                                  Foreground="#FFF7ED"/>
-                                    </Border>
-                                </Popup>
-                            </Grid>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#9A5B36"/>
-                            </Trigger>
-                            <Trigger Property="IsKeyboardFocusWithin" Value="True">
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FB923C"/>
-                                <Setter TargetName="Bd" Property="Background" Value="#24170F"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- ComboBox Style -->
-        <Style x:Key="CommandComboBox" TargetType="ComboBox">
-            <Setter Property="Height" Value="42"/>
-            <Setter Property="FontSize" Value="13.5"/>
-            <Setter Property="Foreground" Value="#FFF7ED"/>
-            <Setter Property="Background" Value="#1B120C"/>
-            <Setter Property="BorderBrush" Value="#5C3C28"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="Padding" Value="12,0"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="BorderBrush" Value="#9A5B36"/>
-                </Trigger>
-                <Trigger Property="IsEnabled" Value="False">
-                    <Setter Property="Opacity" Value="0.55"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-
-        <!-- Primary Submit Button Style -->
-        <Style x:Key="SignUpButtonStyle" TargetType="Button">
-            <Setter Property="Height" Value="48"/>
-            <Setter Property="FontSize" Value="14.5"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="#FFFFFF"/>
-            <Setter Property="Background" Value="{StaticResource PrimaryButtonBrush}"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="BtnBorder"
-                                Background="{TemplateBinding Background}"
-                                CornerRadius="10"
-                                SnapsToDevicePixels="True">
-                            <Border.Effect>
-                                <DropShadowEffect BlurRadius="22"
-                                                  ShadowDepth="4"
-                                                  Direction="270"
-                                                  Color="#EA580C"
-                                                  Opacity="0.45"/>
-                            </Border.Effect>
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"
-                                              RecognizesAccessKey="True"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="BtnBorder" Property="Background" Value="{StaticResource PrimaryButtonHoverBrush}"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="BtnBorder" Property="Background" Value="#C2410C"/>
-                                <Setter TargetName="BtnBorder" Property="RenderTransform">
-                                    <Setter.Value>
-                                        <TranslateTransform Y="1"/>
-                                    </Setter.Value>
-                                </Setter>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="BtnBorder" Property="Opacity" Value="0.5"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Subtle Link Button Style -->
-        <Style x:Key="LinkButtonStyle" TargetType="Button">
-            <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Foreground" Value="#FB923C"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-            <Style.Triggers>
-                <Trigger Property="IsMouseOver" Value="True">
-                    <Setter Property="Foreground" Value="#FDBA74"/>
-                </Trigger>
-            </Style.Triggers>
-        </Style>
-    </Page.Resources>
-
-    <Grid Background="{StaticResource UnifiedBackdropBrush}">
+    <Grid>
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="1.15*" MinWidth="360"/>
-            <ColumnDefinition Width="2"/>
-            <ColumnDefinition Width="1*" MinWidth="440"/>
+            <ColumnDefinition Width="1.1*" MinWidth="0"/>
+            <ColumnDefinition Width="1"/>
+            <ColumnDefinition Width="1*" MinWidth="360"/>
         </Grid.ColumnDefinitions>
 
-        <!-- LEFT: Animated Low-Poly Orange Mesh Layer -->
+        <!-- LEFT: Particles -->
         <Grid Grid.Column="0" ClipToBounds="True">
             <Canvas x:Name="ParticleCanvas"
                     Background="Transparent"
                     SizeChanged="OnParticleCanvasSizeChanged"/>
         </Grid>
 
-        <!-- CENTER: Feathered Vertical Divider -->
-        <Rectangle Grid.Column="1"
-                   Width="1.5"
-                   Fill="{StaticResource SeamDividerBrush}"
-                   IsHitTestVisible="False"/>
+        <!-- Divider -->
+        <Rectangle Grid.Column="1" Fill="#63402A"/>
 
-        <!-- RIGHT: Sign-Up Workspace -->
-        <Grid Grid.Column="2">
-            <!-- Soft ambient orange glow behind the sign-up card -->
-            <Ellipse Width="460" Height="460"
-                     HorizontalAlignment="Center"
-                     VerticalAlignment="Center"
-                     IsHitTestVisible="False">
-                <Ellipse.Fill>
-                    <RadialGradientBrush>
-                        <GradientStop Color="#44FB923C" Offset="0.0"/>
-                        <GradientStop Color="#14F97316" Offset="0.55"/>
-                        <GradientStop Color="#00F97316" Offset="1.0"/>
-                    </RadialGradientBrush>
-                </Ellipse.Fill>
-            </Ellipse>
+        <!-- RIGHT: Sign-Up Card -->
+        <ScrollViewer Grid.Column="2"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="24,20">
+            <Border Background="#1C110A"
+                    BorderBrush="#63402A"
+                    BorderThickness="1"
+                    CornerRadius="12"
+                    MaxWidth="440"
+                    Padding="28"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="Create Account"
+                               FontSize="26"
+                               FontWeight="Bold"
+                               Foreground="#FFF7ED"
+                               Margin="0,0,0,4"/>
 
-            <ScrollViewer VerticalScrollBarVisibility="Auto"
-                          HorizontalScrollBarVisibility="Disabled"
-                          Padding="28,20">
-                <!-- Centered Sign Up Card -->
-                <Border Background="#E61C110A"
-                        BorderBrush="#63402A"
-                        BorderThickness="1"
-                        CornerRadius="16"
-                        MaxWidth="460"
-                        HorizontalAlignment="Stretch"
-                        VerticalAlignment="Center"
-                        ClipToBounds="True">
-                    <Border.Effect>
-                        <DropShadowEffect BlurRadius="32"
-                                          ShadowDepth="10"
-                                          Direction="270"
-                                          Opacity="0.52"
-                                          Color="#080402"/>
-                    </Border.Effect>
+                    <TextBlock Text="Register operator details to request access"
+                               FontSize="13"
+                               Foreground="#D6B59C"
+                               Margin="0,0,0,20"/>
 
-                    <StackPanel>
-                        <!-- Subtle glowing top accent bar -->
-                        <Rectangle Height="2.5" Fill="{StaticResource CardAccentBrush}"/>
+                    <!-- Identity Number -->
+                    <TextBlock Text="Identity Number"
+                               FontSize="12.5"
+                               Foreground="#FED7AA"
+                               Margin="0,0,0,6"/>
 
-                        <StackPanel Margin="32,26,32,26">
-                            <!-- Title -->
-                            <TextBlock Text="Create Account"
-                                       FontSize="27"
-                                       FontWeight="Bold"
-                                       Foreground="#FFF7ED"
-                                       Margin="0,0,0,4"/>
+                    <TextBox x:Name="IdentityNumberTextBox"
+                             Height="40"
+                             Padding="10,0"
+                             VerticalContentAlignment="Center"
+                             Background="#1B120C"
+                             Foreground="#FFF7ED"
+                             CaretBrush="#FB923C"
+                             BorderBrush="#5C3C28"
+                             Margin="0,0,0,12"/>
 
-                            <TextBlock Text="Register operator details to request access"
-                                       FontSize="13"
-                                       Foreground="#D6B59C"
-                                       Margin="0,0,0,20"/>
+                    <!-- First Name & Last Name -->
+                    <Grid Margin="0,0,0,12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
 
-                            <!-- Identity Number -->
-                            <TextBlock Text="Identity Number"
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="First Name"
                                        FontSize="12.5"
-                                       FontWeight="SemiBold"
                                        Foreground="#FED7AA"
                                        Margin="0,0,0,6"/>
 
-                            <TextBox x:Name="IdentityNumberTextBox"
-                                     Style="{StaticResource CommandInputTextBox}"
-                                     Margin="0,0,0,12"/>
-
-                            <!-- First Name & Last Name -->
-                            <Grid Margin="0,0,0,12">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock Text="First Name"
-                                               FontSize="12.5"
-                                               FontWeight="SemiBold"
-                                               Foreground="#FED7AA"
-                                               Margin="0,0,0,6"/>
-
-                                    <TextBox x:Name="FirstNameTextBox"
-                                             Style="{StaticResource CommandInputTextBox}"/>
-                                </StackPanel>
-
-                                <StackPanel Grid.Column="2">
-                                    <TextBlock Text="Last Name"
-                                               FontSize="12.5"
-                                               FontWeight="SemiBold"
-                                               Foreground="#FED7AA"
-                                               Margin="0,0,0,6"/>
-
-                                    <TextBox x:Name="LastNameTextBox"
-                                             Style="{StaticResource CommandInputTextBox}"/>
-                                </StackPanel>
-                            </Grid>
-
-                            <!-- Phone Number -->
-                            <TextBlock Text="Phone Number"
-                                       FontSize="12.5"
-                                       FontWeight="SemiBold"
-                                       Foreground="#FED7AA"
-                                       Margin="0,0,0,6"/>
-
-                            <TextBox x:Name="PhoneNumberTextBox"
-                                     Style="{StaticResource CommandInputTextBox}"
-                                     Margin="0,0,0,12"/>
-
-                            <!-- Email -->
-                            <TextBlock Text="Email"
-                                       FontSize="12.5"
-                                       FontWeight="SemiBold"
-                                       Foreground="#FED7AA"
-                                       Margin="0,0,0,6"/>
-
-                            <TextBox x:Name="EmailTextBox"
-                                     Style="{StaticResource CommandInputTextBox}"
-                                     Margin="0,0,0,12"/>
-
-                            <!-- Birth Date -->
-                            <TextBlock Text="Birth Date"
-                                       FontSize="12.5"
-                                       FontWeight="SemiBold"
-                                       Foreground="#FED7AA"
-                                       Margin="0,0,0,6"/>
-
-                            <DatePicker x:Name="BirthDatePicker"
-                                        Style="{StaticResource CommandDatePicker}"
-                                        Margin="0,0,0,12"/>
-
-                            <!-- City & District -->
-                            <Grid Margin="0,0,0,22">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*"/>
-                                    <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="*"/>
-                                </Grid.ColumnDefinitions>
-
-                                <StackPanel Grid.Column="0">
-                                    <TextBlock Text="City"
-                                               FontSize="12.5"
-                                               FontWeight="SemiBold"
-                                               Foreground="#FED7AA"
-                                               Margin="0,0,0,6"/>
-
-                                    <ComboBox x:Name="CityComboBox"
-                                              Style="{StaticResource CommandComboBox}"
-                                              DisplayMemberPath="CityName"
-                                              SelectionChanged="CityComboBox_SelectionChanged">
-                                        <ComboBox.Resources>
-                                            <Style TargetType="ScrollViewer">
-                                                <Setter Property="CanContentScroll" Value="False"/>
-                                            </Style>
-                                        </ComboBox.Resources>
-                                    </ComboBox>
-                                </StackPanel>
-
-                                <StackPanel Grid.Column="2">
-                                    <TextBlock Text="District"
-                                               FontSize="12.5"
-                                               FontWeight="SemiBold"
-                                               Foreground="#FED7AA"
-                                               Margin="0,0,0,6"/>
-
-                                    <ComboBox x:Name="DistrictComboBox"
-                                              Style="{StaticResource CommandComboBox}"
-                                              IsEnabled="False">
-                                        <ComboBox.Resources>
-                                            <Style TargetType="ScrollViewer">
-                                                <Setter Property="CanContentScroll" Value="False"/>
-                                            </Style>
-                                        </ComboBox.Resources>
-                                    </ComboBox>
-                                </StackPanel>
-                            </Grid>
-
-                            <!-- Sign Up Button -->
-                            <Button Content="Sign Up"
-                                    Style="{StaticResource SignUpButtonStyle}"
-                                    Click="SignUpButton_Click"
-                                    IsDefault="True"/>
-
-                            <!-- Sign In Redirection right below Sign Up -->
-                            <StackPanel Orientation="Horizontal"
-                                        HorizontalAlignment="Center"
-                                        Margin="0,18,0,0">
-                                <TextBlock Text="Already have an account?"
-                                           FontSize="13"
-                                           Foreground="#D6B59C"
-                                           VerticalAlignment="Center"
-                                           Margin="0,0,6,0"/>
-                                <Button Content="Log In"
-                                        Style="{StaticResource LinkButtonStyle}"
-                                        FontSize="13"
-                                        VerticalAlignment="Center"
-                                        Click="LogInRedirectButton_Click"/>
-                            </StackPanel>
+                            <TextBox x:Name="FirstNameTextBox"
+                                     Height="40"
+                                     Padding="10,0"
+                                     VerticalContentAlignment="Center"
+                                     Background="#1B120C"
+                                     Foreground="#FFF7ED"
+                                     CaretBrush="#FB923C"
+                                     BorderBrush="#5C3C28"/>
                         </StackPanel>
-                    </StackPanel>
-                </Border>
-            </ScrollViewer>
-        </Grid>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Last Name"
+                                       FontSize="12.5"
+                                       Foreground="#FED7AA"
+                                       Margin="0,0,0,6"/>
+
+                            <TextBox x:Name="LastNameTextBox"
+                                     Height="40"
+                                     Padding="10,0"
+                                     VerticalContentAlignment="Center"
+                                     Background="#1B120C"
+                                     Foreground="#FFF7ED"
+                                     CaretBrush="#FB923C"
+                                     BorderBrush="#5C3C28"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Phone Number -->
+                    <TextBlock Text="Phone Number"
+                               FontSize="12.5"
+                               Foreground="#FED7AA"
+                               Margin="0,0,0,6"/>
+
+                    <TextBox x:Name="PhoneNumberTextBox"
+                             Height="40"
+                             Padding="10,0"
+                             VerticalContentAlignment="Center"
+                             Background="#1B120C"
+                             Foreground="#FFF7ED"
+                             CaretBrush="#FB923C"
+                             BorderBrush="#5C3C28"
+                             Margin="0,0,0,12"/>
+
+                    <!-- Email -->
+                    <TextBlock Text="Email"
+                               FontSize="12.5"
+                               Foreground="#FED7AA"
+                               Margin="0,0,0,6"/>
+
+                    <TextBox x:Name="EmailTextBox"
+                             Height="40"
+                             Padding="10,0"
+                             VerticalContentAlignment="Center"
+                             Background="#1B120C"
+                             Foreground="#FFF7ED"
+                             CaretBrush="#FB923C"
+                             BorderBrush="#5C3C28"
+                             Margin="0,0,0,12"/>
+
+                    <!-- Birth Date -->
+                    <TextBlock Text="Birth Date"
+                               FontSize="12.5"
+                               Foreground="#FED7AA"
+                               Margin="0,0,0,6"/>
+
+                    <DatePicker x:Name="BirthDatePicker"
+                                Height="40"
+                                Background="#1B120C"
+                                Foreground="#FFF7ED"
+                                BorderBrush="#5C3C28"
+                                Margin="0,0,0,12"/>
+
+                    <!-- City & District -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="12"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="City"
+                                       FontSize="12.5"
+                                       Foreground="#FED7AA"
+                                       Margin="0,0,0,6"/>
+
+                            <ComboBox x:Name="CityComboBox"
+                                      Height="40"
+                                      Background="#1B120C"
+                                      Foreground="#FFF7ED"
+                                      BorderBrush="#5C3C28"
+                                      DisplayMemberPath="CityName"
+                                      SelectionChanged="CityComboBox_SelectionChanged"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="District"
+                                       FontSize="12.5"
+                                       Foreground="#FED7AA"
+                                       Margin="0,0,0,6"/>
+
+                            <ComboBox x:Name="DistrictComboBox"
+                                      Height="40"
+                                      Background="#1B120C"
+                                      Foreground="#FFF7ED"
+                                      BorderBrush="#5C3C28"
+                                      IsEnabled="False"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Sign Up Button -->
+                    <Button Content="Sign Up"
+                            Height="42"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Background="#EA580C"
+                            Foreground="#FFFFFF"
+                            BorderThickness="0"
+                            Cursor="Hand"
+                            IsDefault="True"
+                            Click="SignUpButton_Click"/>
+
+                    <!-- Log In Link -->
+                    <WrapPanel HorizontalAlignment="Center" Margin="0,16,0,0">
+                        <TextBlock Text="Already have an account?"
+                                   FontSize="13"
+                                   Foreground="#D6B59C"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,6,0"/>
+                        <Button Content="Log In"
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Background="Transparent"
+                                Foreground="#FB923C"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="LogInRedirectButton_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </ScrollViewer>
     </Grid>
 </Page>

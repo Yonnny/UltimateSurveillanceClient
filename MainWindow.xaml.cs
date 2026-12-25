@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using ApiInterface;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -8,7 +9,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using ApiInterface;
+using UltimateSurveillanceClient.Pages;
 
 namespace UltimateSurveillanceClient
 {
@@ -23,11 +24,8 @@ namespace UltimateSurveillanceClient
         {
             InitializeComponent();
             MainFrame.Navigate(new LogInPage());
+            //MainFrame.Navigate(new DashboardPage());
         }
 
-        public void NavigateTo(Page page)
-        {
-            MainFrame.Navigate(page);
-        }
     }
 }
