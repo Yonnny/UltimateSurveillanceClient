@@ -1,4 +1,5 @@
-﻿using ApiInterface.ApiInterface;
+﻿using ApiInterface;
+using ApiInterface.ApiInterface;
 using Model;
 using System;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using ApiInterface;
+using UltimateSurveillanceClient.Pages;
 
 namespace UltimateSurveillanceClient
 {
@@ -203,10 +204,10 @@ namespace UltimateSurveillanceClient
             UnhookRendering();
         }
 
-        private async void SignInButton_Click(object sender, RoutedEventArgs e) // might need to remove async
+        private async void LogInButton_Click(object sender, RoutedEventArgs e) // might need to remove async
         {
-            string identityNumber = IdentityNumberTextBox.Text;
-            string password = PasswordBox.Password;
+            string identityNumber = IdentityNumberTextBox.Text.Trim();
+            string password = PasswordBox.Password.Trim();
 
             IdentityNumberTextBox.Clear();
             PasswordBox.Clear();
@@ -214,7 +215,7 @@ namespace UltimateSurveillanceClient
             Citizen a = await _apiService.LoginAttempt(identityNumber, password);
             if (a.IdentityNumber == identityNumber)
             {
-                MessageBox.Show(a.ToString());
+                NavigationService.Navigate(new DashboardPage());
             }
             else
             {

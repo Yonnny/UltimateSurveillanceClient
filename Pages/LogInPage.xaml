@@ -107,7 +107,7 @@
                             BorderThickness="0"
                             Cursor="Hand"
                             IsDefault="True"
-                            Click="SignInButton_Click"/>
+                            Click="LogInButton_Click"/>
 
                     <!-- Sign Up Link -->
                     <WrapPanel HorizontalAlignment="Center" Margin="0,16,0,0">
